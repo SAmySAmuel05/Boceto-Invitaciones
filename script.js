@@ -19,7 +19,7 @@
    
     const pases = params.get('n'); // Captura el número
 
-    if (pases) {
+if (pases) {
     // Inyecta esto cerca del botón de confirmar o en la portada
     document.getElementById("numero-pases").innerHTML = `
         <div class="border border-gold p-2 inline-block rounded">
@@ -27,7 +27,7 @@
             <span class="text-xs uppercase">Pases Reservados</span>
         </div>
     `;
-    }
+}
     const CONFIG = {
     tema: {
         colorPrincipal: "#0d5e3b", // <--- ¡CAMBIA ESTO Y TODO EL SITIO CAMBIA DE COLOR!
