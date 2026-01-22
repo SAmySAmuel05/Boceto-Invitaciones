@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title id="titulo-pagina">Invitación de Boda</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link id="favicon" rel="icon" type="image/png" href="">
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            // En lugar de '#D4AF37', ponemos la variable
+            gold: 'var(--color-principal)' 
+          },
+          fontFamily: {
+            elegant: ['Playfair Display', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    .font-script { font-family: 'Great Vibes', cursive; }
+    
+    /* Animaciones base */
+    @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes scrollHint { 0%, 100% { opacity: 0; transform: translateY(0); } 40% { opacity: 1; } }
+    @keyframes glow { 50% {
+    /* box-shadow: 0 0 12px rgba(212,175,55,0.8); */
+    box-shadow: 0 0 12px var(--color-principal);}}
+
+    .animate-scroll { animation: scrollHint 2.2s ease-in-out infinite; }
+    .hidden-anim { opacity: 0; transform: translateY(20px); transition: all 1s ease; }
+    .show-anim { opacity: 1; transform: translateY(0); }
+    
+    /* Itinerario */
+    .timeline-line::after {
+  content: "";
+  position: absolute;
+  /* ... */
+  /* Antes: background: linear-gradient(to bottom, #d4af37, rgba(212,175,55,0.4)); */
+  /* AHORA: */
+  background: linear-gradient(to bottom, var(--color-principal), transparent);
+}
+    .icon-anim { filter: grayscale(100%); transform: scale(0.9); transition: all 0.4s ease; opacity: 0.6; }
+    .icon-anim.active { filter: grayscale(0%) drop-shadow(0 0 5px rgba(212,175,55,0.8)); transform: scale(1.1); opacity: 1; }
+    .itinerary-btn:hover h3 { color: #D4AF37; transition: color 0.3s; }
+  </style>
+</head>
+
+<body class="bg-black text-white font-elegant overflow-x-hidden scroll-smooth">
+
+  <button id="music-toggle" class="fixed bottom-6 right-6 z-50 w-12 h-12 rounded-full bg-black/60 border border-gold flex items-center justify-center backdrop-blur hover:bg-gold transition hidden">
+    <img id="music-icon" src="media/images/icons/boton-de-pausa.png" class="w-6 h-6">
+  </button>
+
+  <audio id="music" loop></audio>
+
+  <div id="overlay" class="fixed inset-0 flex items-center justify-center z-50 bg-black/90 bg-cover bg-center transition-opacity duration-700">
+    <button id="startBtn" class="relative z-10 border border-gold text-gold px-8 py-4 text-lg tracking-widest bg-black/40 backdrop-blur-sm hover:bg-gold hover:text-black transition">
+      ENTRAR A LA INVITACIÓN
+    </button>
+  </div>
+
+  <main id="hero-bg" class="relative min-h-screen bg-cover bg-center flex flex-col justify-start px-6 py-16 sm:py-20">
+    <div class="absolute inset-0 bg-black/60"></div>
+    
+    <div class="absolute top-20 left-1/2 -translate-x-1/2 text-center z-10 w-full">
+      <h1 id="nombres-novios" class="font-script text-6xl sm:text-8xl md:text-9xl text-gold mb-4 leading-tight drop-shadow-lg hidden-anim observe"></h1>
+      <p id="frase-intro" class="text-base sm:text-lg tracking-widest mb-2 hidden-anim observe"></p>
+      <p id="saludo-personalizado"></p>
+      <p id="fecha-texto" class="text-sm sm:text-base hidden-anim observe"></p>
+    </div>
+
+    <div id="countdown" class="relative z-10 flex justify-center gap-4 sm:gap-8 text-gold text-center hidden-anim pb-6 mt-auto">
+      </div>
+    
+    <button class="scroll-btn absolute bottom-6 left-1/2 -translate-x-1/2 z-30" data-scroll="#historia">
+        <div class="w-5 h-9 border-2 border-gold rounded-full flex justify-center"><span class="w-1 h-2 bg-gold rounded-full mt-2 animate-scroll"></span></div>
+    </button>
+  </main>
+
+  <section id="historia" class="relative min-h-screen bg-cover bg-center flex items-center justify-center px-6 py-20">
+    <div class="absolute inset-0 bg-black/70"></div>
+    <div class="relative z-10 max-w-3xl text-center">
+      <h2 class="text-4xl text-gold mb-8 hidden-anim observe">Nuestra Historia</h2>
+      <p id="texto-historia" class="text-xl sm:text-2xl font-light leading-relaxed text-white mb-8 hidden-anim observe"></p>
+    </div>
+  </section>
+
+  <section id="biblia" class="relative min-h-[50vh] flex items-center justify-center text-center bg-cover bg-center px-6">
+    <div class="absolute inset-0 bg-black/60"></div>
+    <div class="relative z-10 max-w-3xl">
+      <h2 id="cita-biblica" class="text-2xl italic font-light leading-relaxed text-white mb-4 hidden-anim observe"></h2>
+      <p id="ref-biblica" class="text-lg tracking-widest text-gold hidden-anim observe"></p>
+    </div>
+  </section>
+
+  <section id="ubicacion" class="relative py-20 px-6 bg-black text-white">
+    <div class="max-w-3xl mx-auto text-center hidden-anim observe">
+      <h2 class="text-4xl text-gold mb-6">Ubicación</h2>
+      <div class="bg-white/5 border border-gold/30 rounded-2xl p-6 backdrop-blur">
+        <h3 id="nombre-lugar" class="text-2xl text-gold mb-2"></h3>
+        <p id="direccion-lugar" class="text-gray-300 mb-6"></p>
+        
+        <div class="rounded-xl overflow-hidden mb-6 h-64">
+           <iframe id="mapa-iframe" class="w-full h-full border-0" loading="lazy"></iframe>
+        </div>
+        
+        <a id="btn-mapa" href="#" target="_blank" class="inline-block text-sm uppercase tracking-widest text-black bg-gold px-6 py-3 rounded-full hover:opacity-90 transition">
+          Ver en Google Maps
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="itinerario" class="relative min-h-screen bg-cover bg-center px-6 py-24">
+    <div class="absolute inset-0 bg-black/80"></div>
+    <div class="relative z-10 max-w-4xl mx-auto text-center">
+      <h2 class="text-4xl text-gold mb-16 hidden-anim observe">Itinerario</h2>
+      
+      <div class="relative max-w-xl mx-auto text-left">
+        <div class="absolute left-4 top-0 bottom-0 w-px bg-gold/20"></div>
+        <div id="timeline-progress" class="absolute left-4 top-0 w-px bg-gold transition-all duration-700" style="height: 0%"></div>
+
+        <div id="contenedor-itinerario"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="regalos" class="relative py-20 px-6 bg-zinc-900 text-center">
+    <div class="max-w-4xl mx-auto hidden-anim observe">
+      <h2 class="text-4xl text-gold mb-6">Mesa de Regalos</h2>
+      <p class="text-gray-300 mb-10">Su presencia es nuestro mejor regalo. Si desean tener un detalle con nosotros:</p>
+      
+      <div class="grid md:grid-cols-2 gap-8 justify-center">
+        <div class="bg-white/5 border border-white/10 p-8 rounded-2xl">
+          <h3 class="text-xl text-gold mb-4">Lluvia de Sobres / Transferencia</h3>
+          <div id="datos-banco" class="text-sm text-gray-300 space-y-2 mb-6"></div>
+        </div>
+        <div class="bg-white/5 border border-white/10 p-8 rounded-2xl flex flex-col justify-center items-center">
+          <h3 class="text-xl text-gold mb-4">Mesa de Regalos Online</h3>
+          <a id="link-amazon" href="#" target="_blank" class="border border-gold text-gold px-6 py-2 rounded-full hover:bg-gold hover:text-black transition">Ver Lista</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
